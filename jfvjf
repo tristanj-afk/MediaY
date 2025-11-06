@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Stream X | Veröffentlichungsfertig</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- Globale Stile & Layout --- */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+        }
+        
+        .page-view {
+            width: 100%;
+            max-width: 500px;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #fff;
+            position: relative;
+        }
+
+        /* --- 1. Login-Ansicht --- */
+        .login-view {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+        }
+
+        .login-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .btn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1em;
+        }
+        
+        /* --- 2. Feed-Ansicht (Startseite) --- */
+        .feed-view {
+            background-color: #000;
+            height: 100%;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory; /* Für das "Einrasten" beim Scrollen */
+        }
+
+        .stream-item {
+            height: 100vh;
+            scroll-snap-align: start;
+            position: relative;
+            background-color: #111;
+        }
+
+        .media-element {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        
+        .content-area {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 2;
+            padding: 20px 15px 70px 15px;
+            color: #fff;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+        }
+
+        .interaction-bar {
+            position: absolute;
+            right: 15px;
+            bottom: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            color: #fff;
+        }
+        
+        /* Navigationsleiste unten */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 500px;
+            height: 60px;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #ddd;
+            z-index: 10;
+        }
+
+        .nav-item {
+            color: #333;
+            text-decoration: none;
+            font-size: 0.8em;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .nav-item i {
+            font-size: 1.3em;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        /* --- 3. Upload-Ansicht --- */
+        .upload-view {
+            height: 100%;
+            overflow-y: auto;
+            padding-bottom: 60px;
+            box-sizing: border-box;
+            background-color: #f8f8f8;
+        }
+
+        .upload-container {
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .file-input-wrapper {
+            border: 2px dashed #007bff;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .upload-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1em;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-view">
+    
+    <div id="loginPage" class="content-section login-view">
+        <div class="login-box">
+            <h1>Anmelden für Media X</h1>
+            <button onclick="showPage('feedPage')" class="btn">Anmelden</button>
+            <a href="#" class="link">Passwort vergessen?</a>
+        </div>
+    </div>
+
+    <div id="feedPage" class="content-section feed-view" style="display:none;">
+        <div class="media-stream-container">
+            
+            <div class="stream-item">
+                <video class="media-element" src="dein_erstes_video.mp4" loop muted poster=""></video>
+                <div class="content-area">
+                    <div class="user-metadata"><h3>@Projekt_Alpha</h3></div>
+                    <p class="caption-text">Ein abstrakter Blick auf die digitale Welt. #CodeArt</p>
+                </div>
+                <div class="interaction-bar">
+                    <div class="interaction-icon"><i class="fas fa-eye"></i> 4.5K</div>
+                    <div class="interaction-icon"><i class="fas fa-bookmark"></i> 89</div>
+                </div>
+            </div>
+            
+            <div class="stream-item">
+                 <video class="media-element" src="dein_zweites_video.mp4" loop muted poster=""></video>
+                <div class="content-area">
+                    <div class="user-metadata"><h3>@User_B_Beta</h3></div>
+                    <p class="caption-text">Die Schönheit des vertikalen Scrollens.</p>
+                </div>
+                <div class="interaction-bar">
+                    <div class="interaction-icon"><i class="fas fa-eye"></i> 2.1K</div>
+                    <div class="interaction-icon"><i class="fas fa-bookmark"></i> 42</div>
+                </div>
+            </div>
+            
+            </div>
+    </div>
+
+    <div id="uploadPage" class="content-section upload-view" style="display:none;">
+        <div class="upload-container">
+            <h1>Neuen Inhalt hochladen</h1>
+            <form>
+                <div class="form-group">
+                    <label>Medium auswählen</label>
+                    <div class="file-input-wrapper" onclick="document.getElementById('file-upload').click();">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Klicken oder Datei hierher ziehen</p>
+                    </div>
+                    <input type="file" id="file-upload" accept="video/*,image/*" required>
+                </div>
+                <button type="button" onclick="showPage('feedPage')" class="upload-btn">
+                    <i class="fas fa-paper-plane"></i> Jetzt veröffentlichen
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="bottom-nav" id="mainNav" style="display:none;">
+        <a onclick="showPage('feedPage')" class="nav-item" id="nav-feed"><i class="fas fa-rss"></i> Feed</a>
+        <a onclick="showPage('feedPage')" class="nav-item"><i class="fas fa-compass"></i> Entdecken</a>
+        <a onclick="showPage('uploadPage')" class="nav-item" id="nav-upload"><i class="fas fa-plus-circle" style="font-size: 1.8em; color:#007bff;"></i></a>
+        <a onclick="showPage('feedPage')" class="nav-item"><i class="fas fa-bell"></i> Aktivität</a>
+        <a onclick="showPage('feedPage')" class="nav-item"><i class="fas fa-user-circle"></i> Ich</a>
+    </div>
+
+</div>
+
+<script>
+    const pages = {
+        loginPage: document.getElementById('loginPage'),
+        feedPage: document.getElementById('feedPage'),
+        uploadPage: document.getElementById('uploadPage')
+    };
+    const mainNav = document.getElementById('mainNav');
+    const videoElements = document.querySelectorAll('#feedPage .media-element');
+    let currentVideoObserver;
+
+    function stopAllVideos() {
+        videoElements.forEach(video => {
+            video.pause();
+            video.currentTime = 0;
+        });
+    }
+
+    function setupVideoObserver() {
+        if (currentVideoObserver) {
+            currentVideoObserver.disconnect();
+        }
+        
+        currentVideoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const video = entry.target;
+                if (entry.isIntersecting) {
+                    video.play().catch(error => {}); 
+                } else {
+                    video.pause();
+                    video.currentTime = 0;
+                }
+            });
+        }, {
+            threshold: 0.8 // 80% des Videos müssen sichtbar sein
+        });
+
+        videoElements.forEach(video => {
+            currentVideoObserver.observe(video);
+        });
+    }
+    
+    // Die Hauptfunktion, die die Seiten umschaltet
+    function showPage(pageId) {
+        for (let id in pages) {
+            if (pages[id]) pages[id].style.display = 'none';
+        }
+        
+        if (pages[pageId]) pages[pageId].style.display = 'block';
+
+        if (pageId === 'feedPage' || pageId === 'uploadPage') {
+            mainNav.style.display = 'flex';
+        } else {
+            mainNav.style.display = 'none';
+        }
+
+        if (pageId === 'feedPage') {
+            setupVideoObserver();
+        } else {
+            stopAllVideos();
+            if (currentVideoObserver) currentVideoObserver.disconnect();
+        }
+    }
+
+    // Startet die App auf der Login-Seite
+    document.addEventListener('DOMContentLoaded', () => {
+        showPage('loginPage');
+    });
+</script>
+
+</body>
+</html>
